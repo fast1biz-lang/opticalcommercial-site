@@ -71,6 +71,7 @@
       repeating-linear-gradient(90deg, #000 0 8%, transparent 8% 16%),
       repeating-linear-gradient(0deg, transparent 0 9%, #fff 9% 18%);
     background-blend-mode: normal; }
+  .tv-code { font: 800 22px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em; color: var(--tv-focus); }
   .tv-input { width: 100%; height: 30px; border-radius: 8px; background: var(--tv-card); color: var(--tv-muted); font-size: 11px; display: grid; place-items: center; }
   .tv-btn { width: 100%; height: 30px; border-radius: 8px; background: var(--tv-teal); color: #042F2E; font-weight: 700; font-size: 12px; display: grid; place-items: center; outline: 2px solid var(--tv-focus); outline-offset: 2px; }
   .tv-caption { color: var(--muted); font-size: 13px; margin-top: 8px; text-align: center; }
@@ -116,7 +117,7 @@
   <main>
   <header>
     <h1>Cyperio روی تلویزیون اندرویدی</h1>
-    <p class="lead">Cyperio روی تلویزیون‌های Android TV و Google TV و روی TV Boxهای اندرویدی کار می‌کند. همه‌چیز با ریموت انجام می‌شود و لینک اشتراک را با گوشی می‌فرستید، بدون تایپ.</p>
+    <p class="lead">Cyperio روی تلویزیون‌های Android TV و Google TV و روی TV Boxهای اندرویدی کار می‌کند. همه‌چیز با ریموت انجام می‌شود. لینک اشتراک را با گوشی و با یک کد ۶ رقمی می‌فرستید، بدون تایپ.</p>
   </header>
 
   <section>
@@ -124,19 +125,20 @@
     <div class="needs">
       <div class="need"><b>تلویزیون یا TV Box اندرویدی</b><span>با Google Play (Android TV یا Google TV)</span></div>
       <div class="need"><b>لینک اشتراک Cyperio</b><span>همان لینکی که برای گوشی گرفته‌اید</span></div>
-      <div class="need"><b>یک گوشی</b><span>روی همان Wi-Fi که تلویزیون به آن وصل است</span></div>
+      <div class="need"><b>یک گوشی یا کامپیوتر</b><span>با هر اینترنتی، Wi-Fi یا اینترنت گوشی</span></div>
     </div>
   </section>
 
   <section>
     <h2>صفحهٔ اول روی تلویزیون</h2>
-    <div class="tv" role="img" aria-label="نمای صفحهٔ شروع Cyperio روی تلویزیون: سمت راست کد QR، سمت چپ کادر لینک و دکمهٔ فعال‌سازی">
+    <div class="tv" role="img" aria-label="نمای صفحهٔ شروع Cyperio روی تلویزیون: سمت راست کد QR و کد ۶ رقمی، سمت چپ کادر لینک و دکمهٔ فعال‌سازی">
       <div class="tv-screen">
         <div class="tv-col">
           <div class="tv-title">به Cyperio خوش آمدید</div>
-          <div class="tv-small">با گوشی اسکن کنید تا لینک اشتراک به این تلویزیون فرستاده شود</div>
+          <div class="tv-small">با گوشی اسکن کنید و لینک اشتراک را به این تلویزیون بفرستید.</div>
           <div class="qr"><i></i></div>
-          <div class="tv-small ltr">http://192.168.1.20:8686/…</div>
+          <div class="tv-code ltr">482 913</div>
+          <div class="tv-small">یا روی هر گوشی یا کامپیوتری <span class="ltr">op1.cciacc.com/tv</span> را باز کنید و این کد را وارد کنید.</div>
         </div>
         <div class="tv-col">
           <div class="tv-small">یا لینک را با ریموت تایپ کنید.</div>
@@ -157,12 +159,13 @@
       </div></li>
       <li><div class="body">
         <h3>اسکن QR با گوشی</h3>
-        <p>با دوربین گوشی، کد QR روی تلویزیون را اسکن کنید. یک صفحهٔ کوچک به اسم «Cyperio TV» در مرورگر گوشی باز می‌شود.</p>
-        <p>اگر گوشی QR را اسکن نکرد، آدرسی را که زیر QR نوشته شده در مرورگر گوشی تایپ کنید.</p>
+        <p>با دوربین گوشی، کد QR روی تلویزیون را اسکن کنید. یک صفحهٔ کوچک به اسم «Cyperio TV» در مرورگر گوشی باز می‌شود. گوشی لازم نیست روی Wi-Fi تلویزیون باشد.</p>
+        <p>اگر گوشی QR را اسکن نکرد، در مرورگر گوشی یا کامپیوتر <span class="ltr">op1.cciacc.com/tv</span> را باز کنید و کد ۶ رقمی روی تلویزیون را وارد کنید. هر کد ۱۵ دقیقه اعتبار دارد و بعد از آن تلویزیون خودش کد تازه نشان می‌دهد.</p>
       </div></li>
       <li><div class="body">
         <h3>فرستادن لینک اشتراک</h3>
-        <p>لینک اشتراک Cyperio را در آن صفحه بچسبانید و «ارسال» را بزنید. پیام «ارسال شد» می‌آید و تلویزیون خودش اشتراک را فعال می‌کند.</p>
+        <p>لینک اشتراک Cyperio یا لینک صفحهٔ مشتری را در آن صفحه بچسبانید و «ارسال» را بزنید. پیام «ارسال شد» می‌آید و چند ثانیه بعد تلویزیون خودش اشتراک را فعال می‌کند.</p>
+        <p>راه ساده‌تر: کد ۶ رقمی روی تلویزیون را برای پشتیبانی Cyperio بفرستید. پشتیبانی اشتراک شما را مستقیم روی تلویزیون فعال می‌کند.</p>
       </div></li>
       <li><div class="body">
         <h3>اتصال</h3>
@@ -188,11 +191,11 @@
     <h2>اگر کار نکرد</h2>
     <details>
       <summary>صفحه با اسکن QR در گوشی باز نمی‌شود</summary>
-      <p>گوشی و تلویزیون باید روی یک Wi-Fi باشند. اگر روی گوشی VPN روشن است، چند لحظه خاموشش کنید و دوباره اسکن کنید. اینترنت دادهٔ همراه گوشی کافی نیست.</p>
+      <p>اینترنت گوشی را چک کنید و دوباره اسکن کنید. یا <span class="ltr">op1.cciacc.com/tv</span> را دستی باز کنید و کد را وارد کنید. اگر پیام «کد اشتباه است یا منقضی شده» آمد، کد تازه‌ای را که روی تلویزیون است وارد کنید.</p>
     </details>
     <details>
-      <summary>به‌جای QR نوشته «تلویزیون را به Wi-Fi وصل کنید»</summary>
-      <p>تلویزیون به شبکه وصل نیست. از تنظیمات تلویزیون، Wi-Fi یا کابل شبکه را وصل کنید و Cyperio را دوباره باز کنید.</p>
+      <summary>روی تلویزیون کد ۶ رقمی نیامد</summary>
+      <p>اگر تلویزیون به سرور Cyperio نرسد، به‌جای کد یک آدرس محلی نشان می‌دهد. در این حالت گوشی باید روی همان Wi-Fi تلویزیون باشد و VPN گوشی خاموش باشد. اگر نوشته «تلویزیون را به Wi-Fi وصل کنید»، از تنظیمات تلویزیون Wi-Fi یا کابل شبکه را وصل کنید و Cyperio را دوباره باز کنید.</p>
     </details>
     <details>
       <summary>پیام «این لینک اشتراک نیست» آمد</summary>
@@ -200,7 +203,7 @@
     </details>
     <details>
       <summary>می‌خواهم لینک را عوض کنم</summary>
-      <p>روی چرخ‌دنده بروید و «تغییر لینک» را بزنید. صفحهٔ QR دوباره باز می‌شود.</p>
+      <p>روی چرخ‌دنده بروید و «تغییر لینک» را بزنید. صفحهٔ QR و کد دوباره باز می‌شود.</p>
     </details>
     <details>
       <summary>وصل می‌شود ولی سایت‌ها باز نمی‌شوند</summary>
