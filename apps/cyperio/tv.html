@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای Cyperio روی تلویزیون – Optical Commercial International LLC</title>
+  <meta name="description" content="راهنمای نصب و استفاده از Cyperio روی Android TV و Google TV: فرستادن لینک اشتراک با گوشی و اتصال با ریموت.">
+  <link rel="icon" href="/assets/cyperio-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+  <style>
+
+  /* Layout: one reading column, steps as a numbered sequence (the order is real), a drawn TV screen as the one visual. */
+  :root {
+    --bg: #F4F7F8;
+    --surface: #FFFFFF;
+    --fg: #0F172A;
+    --muted: #526077;
+    --line: #DCE3EA;
+    --accent: #0F766E;
+    --accent-soft: #D7F2EE;
+    --tv-bg: #0F172A;
+    --tv-card: #1E293B;
+    --tv-text: #F1F5F9;
+    --tv-muted: #94A3B8;
+    --tv-teal: #14B8A6;
+    --tv-focus: #5EEAD4;
+    --warn-bg: #FFF4DB;
+    --warn-fg: #7A4B00;
+    --font: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1220; --surface: #111A2B; --fg: #E8EEF5; --muted: #9AA8BC; --line: #22304A;
+      --accent: #5EEAD4; --accent-soft: #123A3A; --warn-bg: #3A2A08; --warn-fg: #F7C96B;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1220; --surface: #111A2B; --fg: #E8EEF5; --muted: #9AA8BC; --line: #22304A;
+    --accent: #5EEAD4; --accent-soft: #123A3A; --warn-bg: #3A2A08; --warn-fg: #F7C96B;
+    color-scheme: dark;
+  }
+  .guide-page { background: var(--bg); color: var(--fg); font-family: var(--font);
+    font-size: 16px; line-height: 1.85; padding: 28px 20px 56px; }
+  .guide-page section, .guide-page header { padding: 0; background: none; border: 0; }
+  .guide-page main { max-width: 720px; margin: 0 auto; display: grid; gap: 28px; }
+  h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 800; line-height: 1.35; margin: 0; text-wrap: balance; }
+  h2 { font-size: 20px; font-weight: 800; margin: 0 0 8px; text-wrap: balance; }
+  h3 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+  p { margin: 0; }
+  .lead { color: var(--muted); font-size: 17px; margin-top: 10px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .92em; }
+
+  .needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .need { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .need b { display: block; font-weight: 700; }
+  .need span { color: var(--muted); font-size: 14px; }
+
+  /* the TV as it looks on first start */
+  .tv { background: var(--tv-bg); border-radius: 14px; padding: 14px; border: 8px solid #1b2333; max-width: 100%; }
+  .tv-screen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; color: var(--tv-text); padding: 10px 6px; }
+  .tv-col { display: grid; gap: 8px; justify-items: center; text-align: center; min-width: 0; }
+  .tv-title { font-weight: 800; font-size: 15px; }
+  .tv-small { color: var(--tv-muted); font-size: 12px; line-height: 1.6; }
+  .qr { width: 96px; height: 96px; background: #fff; padding: 7px; border-radius: 4px; }
+  .qr i { display: block; width: 100%; height: 100%;
+    background:
+      linear-gradient(#000 0 0) 0 0/28% 28% no-repeat, linear-gradient(#000 0 0) 100% 0/28% 28% no-repeat,
+      linear-gradient(#000 0 0) 0 100%/28% 28% no-repeat,
+      repeating-linear-gradient(90deg, #000 0 8%, transparent 8% 16%),
+      repeating-linear-gradient(0deg, transparent 0 9%, #fff 9% 18%);
+    background-blend-mode: normal; }
+  .tv-input { width: 100%; height: 30px; border-radius: 8px; background: var(--tv-card); color: var(--tv-muted); font-size: 11px; display: grid; place-items: center; }
+  .tv-btn { width: 100%; height: 30px; border-radius: 8px; background: var(--tv-teal); color: #042F2E; font-weight: 700; font-size: 12px; display: grid; place-items: center; outline: 2px solid var(--tv-focus); outline-offset: 2px; }
+  .tv-caption { color: var(--muted); font-size: 13px; margin-top: 8px; text-align: center; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+  .steps > li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .steps > li::before { content: counter(step, persian); width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 18px; display: grid; place-items: center; }
+  .steps .body { min-width: 0; display: grid; gap: 6px; }
+  .steps ul { margin: 4px 0 0; padding-inline-start: 20px; }
+  .steps li li { margin: 2px 0; }
+
+  .remote { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .key { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+  .key b { font-weight: 800; color: var(--accent); }
+  .key span { color: var(--muted); font-size: 14px; }
+
+  .note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  details p { color: var(--muted); margin-top: 8px; }
+
+  @media (max-width: 460px) {
+    .tv-screen { grid-template-columns: 1fr; }
+  }
+
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/" dir="ltr"><img src="/assets/logo.svg" alt=""><span>Optical Commercial<br>International LLC</span></a>
+      <nav class="main">
+        <a href="/apps/cyperio/">Cyperio</a>
+        <a href="/apps/cyperio/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guide-page">
+  <main>
+  <header>
+    <h1>Cyperio روی تلویزیون اندرویدی</h1>
+    <p class="lead">Cyperio روی تلویزیون‌های Android TV و Google TV و روی TV Boxهای اندرویدی کار می‌کند. همه‌چیز با ریموت انجام می‌شود و لینک اشتراک را با گوشی می‌فرستید، بدون تایپ.</p>
+  </header>
+
+  <section>
+    <h2>چه چیزهایی لازم است</h2>
+    <div class="needs">
+      <div class="need"><b>تلویزیون یا TV Box اندرویدی</b><span>با Google Play (Android TV یا Google TV)</span></div>
+      <div class="need"><b>لینک اشتراک Cyperio</b><span>همان لینکی که برای گوشی گرفته‌اید</span></div>
+      <div class="need"><b>یک گوشی</b><span>روی همان Wi-Fi که تلویزیون به آن وصل است</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>صفحهٔ اول روی تلویزیون</h2>
+    <div class="tv" role="img" aria-label="نمای صفحهٔ شروع Cyperio روی تلویزیون: سمت راست کد QR، سمت چپ کادر لینک و دکمهٔ فعال‌سازی">
+      <div class="tv-screen">
+        <div class="tv-col">
+          <div class="tv-title">به Cyperio خوش آمدید</div>
+          <div class="tv-small">با گوشی اسکن کنید تا لینک اشتراک به این تلویزیون فرستاده شود</div>
+          <div class="qr"><i></i></div>
+          <div class="tv-small ltr">http://192.168.1.20:8686/…</div>
+        </div>
+        <div class="tv-col">
+          <div class="tv-small">یا لینک را با ریموت تایپ کنید.</div>
+          <div class="tv-input">لینک اشتراک</div>
+          <div class="tv-btn">فعال‌سازی</div>
+        </div>
+      </div>
+    </div>
+    <p class="tv-caption">بار اول که Cyperio را باز می‌کنید، این صفحه را می‌بینید. گزینه‌ای که ریموت روی آن است قاب روشن دارد.</p>
+  </section>
+
+  <section>
+    <h2>راه‌اندازی، قدم به قدم</h2>
+    <ol class="steps">
+      <li><div class="body">
+        <h3>نصب از Google Play تلویزیون</h3>
+        <p>روی تلویزیون Google Play را باز کنید، «Cyperio» را جستجو و نصب کنید. بعد Cyperio را از صفحهٔ اصلی تلویزیون باز کنید.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>اسکن QR با گوشی</h3>
+        <p>با دوربین گوشی، کد QR روی تلویزیون را اسکن کنید. یک صفحهٔ کوچک به اسم «Cyperio TV» در مرورگر گوشی باز می‌شود.</p>
+        <p>اگر گوشی QR را اسکن نکرد، آدرسی را که زیر QR نوشته شده در مرورگر گوشی تایپ کنید.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>فرستادن لینک اشتراک</h3>
+        <p>لینک اشتراک Cyperio را در آن صفحه بچسبانید و «ارسال» را بزنید. پیام «ارسال شد» می‌آید و تلویزیون خودش اشتراک را فعال می‌کند.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>اتصال</h3>
+        <p>روی تلویزیون، دکمهٔ گرد اتصال را با ریموت انتخاب کنید و <b>OK</b> را بزنید.</p>
+        <p>بار اول، اندروید برای ساختن اتصال VPN اجازه می‌خواهد. «OK» یا «اجازه دادن» را بزنید.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>کار با ریموت</h2>
+    <div class="remote">
+      <div class="key"><b>جهت‌ها</b><span>رفتن بین دکمهٔ اتصال، کشور و تنظیمات</span></div>
+      <div class="key"><b>OK</b><span>وصل یا قطع کردن، باز کردن فهرست کشورها</span></div>
+      <div class="key"><b>کارت کشور</b><span>انتخاب کشور سرور، یا «خودکار»</span></div>
+      <div class="key"><b>چرخ‌دنده</b><span>به‌روزرسانی، تغییر لینک، زبان، جزئیات</span></div>
+      <div class="key"><b>Back</b><span>بستن فهرست یا خروج از برنامه</span></div>
+    </div>
+    <p style="margin-top:12px;color:var(--muted)">وقتی Cyperio وصل است، همهٔ برنامه‌های تلویزیون از آن استفاده می‌کنند. می‌توانید از Cyperio بیرون بروید و برنامهٔ دیگری باز کنید. اتصال برقرار می‌ماند.</p>
+  </section>
+
+  <section>
+    <h2>اگر کار نکرد</h2>
+    <details>
+      <summary>صفحه با اسکن QR در گوشی باز نمی‌شود</summary>
+      <p>گوشی و تلویزیون باید روی یک Wi-Fi باشند. اگر روی گوشی VPN روشن است، چند لحظه خاموشش کنید و دوباره اسکن کنید. اینترنت دادهٔ همراه گوشی کافی نیست.</p>
+    </details>
+    <details>
+      <summary>به‌جای QR نوشته «تلویزیون را به Wi-Fi وصل کنید»</summary>
+      <p>تلویزیون به شبکه وصل نیست. از تنظیمات تلویزیون، Wi-Fi یا کابل شبکه را وصل کنید و Cyperio را دوباره باز کنید.</p>
+    </details>
+    <details>
+      <summary>پیام «این لینک اشتراک نیست» آمد</summary>
+      <p>لینک کامل را بفرستید. لینک درست با <span class="ltr">https://</span> شروع می‌شود. فقط نام کاربری یا بخشی از لینک کافی نیست.</p>
+    </details>
+    <details>
+      <summary>می‌خواهم لینک را عوض کنم</summary>
+      <p>روی چرخ‌دنده بروید و «تغییر لینک» را بزنید. صفحهٔ QR دوباره باز می‌شود.</p>
+    </details>
+    <details>
+      <summary>وصل می‌شود ولی سایت‌ها باز نمی‌شوند</summary>
+      <p>از کارت کشور، کشور دیگری انتخاب کنید یا «خودکار» را بزنید. اگر باز هم نشد، از چرخ‌دنده «جزئیات» را باز کنید و عکس آن صفحه را برای پشتیبانی بفرستید.</p>
+    </details>
+  </section>
+
+  <p class="note">یک لینک اشتراک را می‌شود هم روی گوشی و هم روی تلویزیون استفاده کرد، تا جایی که تعداد دستگاه‌های اشتراک اجازه بدهد.</p>
+</main>
+  </div>
+
+  <footer class="site">
+    <div class="wrap">
+      <span dir="ltr">© 2026 Optical Commercial International LLC</span>
+      <nav>
+        <a href="/apps/cyperio/">Cyperio</a>
+        <a href="/apps/cyperio/privacy.html">Cyperio Privacy</a>
+        <a href="/terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
