@@ -88,6 +88,7 @@
   .key b { font-weight: 800; color: var(--accent); }
   .key span { color: var(--muted); font-size: 14px; }
 
+  .addr { background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 10px 14px; font-size: 20px; font-weight: 700; text-align: center; }
   .note { background: var(--warn-bg); color: var(--warn-fg); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
 
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
@@ -123,7 +124,7 @@
   <section>
     <h2>چه چیزهایی لازم است</h2>
     <div class="needs">
-      <div class="need"><b>تلویزیون یا TV Box اندرویدی</b><span>با Google Play (Android TV یا Google TV)</span></div>
+      <div class="need"><b>تلویزیون یا TV Box اندرویدی</b><span>با Google Play یا بدون آن</span></div>
       <div class="need"><b>لینک اشتراک Cyperio</b><span>همان لینکی که برای گوشی گرفته‌اید</span></div>
       <div class="need"><b>یک گوشی یا کامپیوتر</b><span>با هر اینترنتی، Wi-Fi یا اینترنت گوشی</span></div>
     </div>
@@ -154,8 +155,8 @@
     <h2>راه‌اندازی، قدم به قدم</h2>
     <ol class="steps">
       <li><div class="body">
-        <h3>نصب از Google Play تلویزیون</h3>
-        <p>روی تلویزیون Google Play را باز کنید، «Cyperio» را جستجو و نصب کنید. بعد Cyperio را از صفحهٔ اصلی تلویزیون باز کنید.</p>
+        <h3>نصب Cyperio</h3>
+        <p>اگر تلویزیون Google Play دارد، آن را باز کنید، «Cyperio» را جستجو و نصب کنید. اگر Google Play ندارد، از روش بخش <a href="#no-play">«تلویزیون بدون Google Play»</a> در پایین استفاده کنید. بعد Cyperio را از صفحهٔ اصلی تلویزیون باز کنید.</p>
       </div></li>
       <li><div class="body">
         <h3>اسکن QR با گوشی</h3>
@@ -185,6 +186,29 @@
       <div class="key"><b>Back</b><span>بستن فهرست یا خروج از برنامه</span></div>
     </div>
     <p style="margin-top:12px;color:var(--muted)">وقتی Cyperio وصل است، همهٔ برنامه‌های تلویزیون از آن استفاده می‌کنند. می‌توانید از Cyperio بیرون بروید و برنامهٔ دیگری باز کنید. اتصال برقرار می‌ماند.</p>
+  </section>
+
+  <section id="no-play">
+    <h2>تلویزیون بدون Google Play</h2>
+    <p style="color:var(--muted);margin-bottom:12px">خیلی از تلویزیون‌ها و TV Boxهای اندرویدی Google Play ندارند یا فروشگاهشان ناقص است. روی این‌ها فایل نصبی Cyperio (APK) را مستقیم نصب کنید.</p>
+    <ol class="steps">
+      <li><div class="body">
+        <h3>نصب برنامهٔ Downloader</h3>
+        <p>در فروشگاه تلویزیون (هر فروشگاهی که دارد) «Downloader» را جستجو و نصب کنید. برنامهٔ رایگانی است با آیکون نارنجی.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>اجازهٔ نصب</h3>
+        <p>در تنظیمات تلویزیون به بخش امنیت (Security یا «برنامه‌ها ← دسترسی ویژه») بروید و برای Downloader گزینهٔ «نصب برنامه‌های ناشناس» (Install unknown apps) را روشن کنید. روی بعضی تلویزیون‌ها اسمش «منابع ناشناس» (Unknown sources) است.</p>
+      </div></li>
+      <li><div class="body">
+        <h3>دانلود Cyperio</h3>
+        <p>Downloader را باز کنید و در کادر آدرس، با ریموت این را تایپ کنید و Go را بزنید:</p>
+        <p class="addr ltr">op1.cciacc.com/tv.apk</p>
+        <p>بعد از دانلود، Install را بزنید و بعد Open. از اینجا به بعد مثل بالا، با کد ۶ رقمی راه‌اندازی می‌شود.</p>
+      </div></li>
+    </ol>
+    <p style="color:var(--muted);margin-top:12px">راه دیگر: همین آدرس را در کامپیوتر باز کنید، فایل را روی فلش USB بریزید، فلش را به تلویزیون بزنید و فایل را با File Manager تلویزیون باز و نصب کنید. نسخه‌های بعدی را خود Cyperio خبر می‌دهد و به‌روز می‌کند.</p>
+    <p class="note" style="margin-top:12px">تلویزیون‌های سامسونگ (Tizen) و ال‌جی (webOS) اندروید نیستند و Cyperio رویشان نصب نمی‌شود. برای این تلویزیون‌ها یک TV Box اندرویدی ارزان به HDMI وصل کنید و Cyperio را روی آن نصب کنید.</p>
   </section>
 
   <section>
